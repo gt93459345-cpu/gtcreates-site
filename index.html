@@ -533,7 +533,7 @@ h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1}
   </div>
   <div class="cf-dots" id="cfd"></div>
   <div class="actions" style="justify-content:center;margin-top:8px"><a class="btn ghost sm" href="https://www.instagram.com/gtcreates.ugc/" target="_blank" rel="noopener noreferrer">See more on Instagram →</a></div>
-  <p class="note reveal" id="sampleNote" style="text-align:center">These are placeholder concepts while I build my portfolio. Real videos will replace them.</p>
+  <p class="note reveal" id="conceptNote" style="text-align:center">Concept work made for my portfolio. Brand names and logos belong to their owners, and I am not affiliated with them.</p>
 
   <div class="reveal" id="ai-posts" style="margin-top:110px">
     <div class="head" style="margin-bottom:0">
@@ -543,6 +543,7 @@ h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1}
   </div>
   <div class="chips" id="chipsI" hidden></div>
   <div class="posts stagger" id="aiposts"></div>
+  <p class="note reveal" style="text-align:center;margin-top:22px">Concept images. Brand names and logos belong to their owners.</p>
 </section>
 
 <section class="content" id="services">
@@ -703,20 +704,38 @@ const canHover=matchMedia('(hover:hover)').matches;
    ========================================================= */
 const CREATOR={name:'Gaurav',caption:'hi, that is me'};   // your name and the note under your photo
 document.querySelectorAll('[data-name]').forEach(e=>{e.textContent=CREATOR.name});
+/* These are the exact file names that are in your GitHub repository (media/videos and media/images/...).
+   When you add a new file, add one line for it here. mediaPath() makes names with spaces and symbols safe. */
+const mediaPath=p=>p.split('/').map(encodeURIComponent).join('/');
 const PORTFOLIO={
   videos:[
-    {title:'Skincare', cat:'Skincare', time:'0:15', src:'', poster:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=85', sample:true},
-    {title:'Fashion',  cat:'Fashion',  time:'0:18', src:'', poster:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=85', sample:true},
-    {title:'Food',     cat:'Food',     time:'0:16', src:'', poster:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=85', sample:true},
-    {title:'Jewelry',  cat:'Jewelry',  time:'0:12', src:'', poster:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=85', sample:true},
-    {title:'Lifestyle',cat:'Lifestyle',time:'0:14', src:'', poster:'https://images.unsplash.com/photo-1602145059-2e9f4c5b9b7a?auto=format&fit=crop&w=900&q=85', sample:true}
+    {title:'Skincare',  cat:'Skincare',  time:'', src:mediaPath('media/videos/1Skincarer.mp4'), poster:''},
+    {title:'Fashion',   cat:'Fashion',   time:'', src:mediaPath('media/videos/2Fashion.mp4'),    poster:''},
+    {title:'Food',      cat:'Food',      time:'', src:mediaPath('media/videos/3Food.mp4'),       poster:''},
+    {title:'Jewelry',   cat:'Jewelry',   time:'', src:mediaPath('media/videos/4Jewelry.mp4'),    poster:''},
+    {title:'Lifestyle', cat:'Lifestyle', time:'', src:mediaPath('media/videos/5Lifestyle.mp4'), poster:''}
   ],
   images:[
-    {title:'Skincare product post',      cat:'Skincare', sub:'Instagram post',     src:'https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1400&q=85', sample:true},
-    {title:'Fashion campaign visual',    cat:'Fashion',  sub:'Social media ad',    src:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1400&q=85', sample:true},
-    {title:'Food product creative',      cat:'Food',     sub:'Brand storytelling', src:'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1400&q=85', sample:true},
-    {title:'Jewelry promo post',         cat:'Jewelry',  sub:'Promotional post',   src:'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1400&q=85', sample:true},
-    {title:'Lifestyle product creative', cat:'Lifestyle',sub:'Instagram post',     src:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1400&q=85', sample:true}
+    {title:'CeraVe Hydrating Cream Splash Ad', cat:'Skincare', sub:'', src:mediaPath('media/images/skincare/CeraVe Hydrating Cream Splash Ad.png')},
+    {title:'CeraVe Hydrating Cream Splash Ad', cat:'Skincare', sub:'', src:mediaPath('media/images/skincare/CeraVe Hydrating Cream Splash Ad (1).png')},
+    {title:'CeraVe Hydrating Cream Splash Ad', cat:'Skincare', sub:'', src:mediaPath('media/images/skincare/CeraVe Hydrating Cream Splash Ad (2).png')},
+
+    {title:'Timeless Calvin Klein Denim Style',   cat:'Fashion', sub:'', src:mediaPath('media/images/fashion/1Timeless Calvin Klein Denim Style.png')},
+    {title:'Calvin Klein Denim Editorial Steps',  cat:'Fashion', sub:'', src:mediaPath('media/images/fashion/2Calvin Klein Denim Editorial Steps.png')},
+    {title:'Timeless Denim, Modern You',          cat:'Fashion', sub:'', src:mediaPath('media/images/fashion/3Timeless Denim, Modern You.png')},
+    {title:'Effortless Style Lookbook',           cat:'Fashion', sub:'', src:mediaPath('media/images/fashion/4ALIST2 Effortless Style Lookbook.png')},
+    {title:'Fashion visual',                      cat:'Fashion', sub:'', src:mediaPath('media/images/fashion/9.jpg')},
+
+    {title:'Taco Bell Discovery Luxe Box Feast',  cat:'Food', sub:'', src:mediaPath('media/images/food/1Taco Bell Discovery Luxe Box Feast-2.png')},
+    {title:'Neon Taco Bell Luxe Box Feast',       cat:'Food', sub:'', src:mediaPath('media/images/food/Neon Taco Bell Luxe Box Feast-1.png')},
+
+    {title:'A Little Magic: Golden Snitch Charm Ad', cat:'Jewelry', sub:'', src:mediaPath('media/images/jewelry/A Little Magic_ Golden Snitch Charm Ad-2.png')},
+    {title:'Golden Snitch Magic, Elevated',          cat:'Jewelry', sub:'', src:mediaPath('media/images/jewelry/Golden Snitch Magic, Elevated-1.png')},
+    {title:'Pandora Golden Snitch: A Little Magic',  cat:'Jewelry', sub:'', src:mediaPath('media/images/jewelry/Pandora Golden Snitch_ A Little Magic-3.png')},
+
+    {title:'Everyday Elevated Brand Collage',                        cat:'Lifestyle', sub:'', src:mediaPath('media/images/lifestyle/Everyday Elevated Brand Collage-2.png')},
+    {title:'Everyday Elevated: Beauty, Style, Flavor & Sparkle',     cat:'Lifestyle', sub:'', src:mediaPath('media/images/lifestyle/Everyday Elevated_ Beauty, Style, Flavor & Sparkle-1.png')},
+    {title:'Everyday Elevated: Luxury Lifestyle Showcase',           cat:'Lifestyle', sub:'', src:mediaPath('media/images/lifestyle/Everyday Elevated_ Luxury Lifestyle Showcase-3.png')}
   ]
 };
 /* categories (the filter buttons show only the ones that have items) */
@@ -823,6 +842,13 @@ function setCF(i){cfCur=Math.max(0,Math.min(i,vList().length-1));layoutCF()}
   setInterval(()=>{const n=vList().length;if(!cfPause&&cfVisible&&!lbOpen&&!reduceMotion&&n>1)setCF((cfCur+1)%n)},4500);
 })();
 
+function lazyBg(root){
+  const els=[...root.querySelectorAll('[data-img]')];
+  const load=el=>{el.style.setProperty('--img',"url('"+el.dataset.img+"')");el.removeAttribute('data-img')};
+  if(!('IntersectionObserver' in window)){els.forEach(load);return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);io.unobserve(e.target)}}),{rootMargin:'400px'});
+  els.forEach(el=>io.observe(el));
+}
 function buildChips(){
   [['video','chipsV',PORTFOLIO.videos],['image','chipsI',PORTFOLIO.images]].forEach(([kind,id,list])=>{
     const box=document.getElementById(id);if(!box)return;
@@ -844,7 +870,8 @@ function renderGrids(){
     const vid=native?'<video class="thumbv'+(poster?'':' show')+'" '+(poster?'data-src':'src')+'="'+esc(it.src)+(poster?'':'#t=0.6')+'" '+(poster?'preload="none"':'preload="metadata"')+' muted loop playsinline></video>':'';
     return '<article class="vc" role="button" tabindex="0" data-i="'+i+'" aria-label="Open video: '+esc(it.title)+'"'+(poster?' style="--img:url(\''+esc(poster)+'\')"':'')+'>'+vid+'<span class="pbtn">'+PLAY+'</span><span class="sc">'+esc(it.cat||'UGC')+'</span><span class="lab">'+esc(it.title)+'</span><span class="tm">'+esc(it.time||'')+'</span></article>';
   }).join('');
-  p.innerHTML=iList().map((it,i)=>'<article class="post" role="button" tabindex="0" data-i="'+i+'" aria-label="Open image: '+esc(it.title)+'" style="--img:url(\''+esc(it.src)+'\')"><span class="pc">'+esc(it.cat||'')+'</span><span class="zoom">⤢</span><div class="meta">'+esc(it.title)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</div></article>').join('');
+  p.innerHTML=iList().map((it,i)=>'<article class="post" role="button" tabindex="0" data-i="'+i+'" aria-label="Open image: '+esc(it.title)+'" data-img="'+esc(it.src)+'"><span class="pc">'+esc(it.cat||'')+'</span><span class="zoom">⤢</span><div class="meta">'+esc(it.title)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</div></article>').join('');
+  lazyBg(p);
   v.querySelectorAll('.vc').forEach(c=>{
     const t=c.querySelector('.thumbv');if(!t||t.classList.contains('show'))return;
     c.addEventListener('mouseenter',()=>{if(!t.src)t.src=t.dataset.src;t.classList.add('show');t.play().catch(()=>{})});
@@ -1031,7 +1058,6 @@ async function discoverMedia(){
   if(imgs.length)PORTFOLIO.images=imgs;
   if(vids.length||imgs.length){
     renderGrids();buildHero();
-    const note=document.getElementById('sampleNote');if(note&&vids.length)note.hidden=true;
   }
 }
 
